@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOSDI V3 - SK SULTAN ABDUL AZIZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f0f4f8; color: #1e293b; min-height: 100vh; }
+        .form-card { background: white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); border: 1px solid #e2e8f0; }
+        .input-field { background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; border-radius: 6px; padding: 10px 12px; width: 100%; outline: none; transition: all 0.2s; font-size: 0.95rem; }
+        .input-field:focus { border-color: #0284c7; background: #ffffff; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15); }
+        label { color: #334155; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; display: block; }
+        
+        /* Checkbox Custom styling */
+        .checkbox-label { display: flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 10px 14px; border-radius: 6px; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s; user-select: none; font-size: 0.9rem; font-weight: 500; color: #475569; }
+        .checkbox-input:checked + .checkbox-label { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+
+        /* PREMIUM OFFICIAL PDF TEMPLATE */
+        #pdf-template { 
+            width: 210mm; 
+            min-height: 297mm; 
+            padding: 15mm 15mm; 
+            position: absolute; 
+            left: -9999px; 
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .pdf-header { display: flex; align-items: center; background: #8B5CF6; padding: 16px; border-radius: 8px 8px 0 0; color: white; }
+        .pdf-logo { width: 65px; height: auto; margin-right: 18px; }
+        .pdf-school-info h2 { margin: 0; font-size: 15pt; font-weight: 700; letter-spacing: 0.5px; color: #ffffff; }
+        .pdf-school-info p { margin: 2px 0 0 0; font-size: 9pt; color: #e0f2fe; opacity: 0.9; }
+        
+        .pdf-title-banner { background: #f0f9ff; text-align: center; font-size: 12pt; font-weight: 700; color: #0369a1; padding: 10px; margin-top: -1px; border: 1px solid #bae6fd; border-top: none; letter-spacing: 1px; text-transform: uppercase; }
+        
+        .pdf-main-container { display: flex; gap: 15px; margin-top: 15px; }
+        .pdf-left-col { flex: 2.3; }
+        .pdf-right-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+        
+        .pdf-table { width: 100%; border-collapse: collapse; }
+        .pdf-table th { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; font-size: 8.5pt; font-weight: 700; width: 30%; text-transform: uppercase; letter-spacing: 0.5px; }
+        .pdf-table td { background: #ffffff; border: 1px solid #cbd5e1; padding: 9px 12px; color: #0f172a; font-size: 9.5pt; line-height: 1.4; vertical-align: top; }
+        
+        .pdf-photo-frame { border: 1px solid #cbd5e1; padding: 4px; background: #f8fafc; border-radius: 4px; }
+        .pdf-photo-item { width: 100%; height: 102px; object-fit: cover; display: block; border-radius: 2px; }
+        
+        .pdf-footer-sign { margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 12px; display: flex; justify-content: space-between; }
+        .pdf-sign-box { width: 45%; }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex flex-col items-center">
+
+    <div class="max-w-4xl w-full">
+        <div class="flex flex-col sm:flex-row items-center gap-5 mb-8 bg-white p-6 rounded-xl border border-slate-200 shadow-sm text-center sm:text-left">
+            <img src="https://lh3.googleusercontent.com/d/1U83GYxHYon4GAmnc2Gj9CHQWwW19q514" class="w-20 h-auto" alt="Logo Sekolah">
+            <div>
+                <h1 class="text-2xl font-bold text-slate-800 tracking-tight">SK SULTAN ABDUL AZIZ, KG KUANTAN</h1>
+                <p class="text-sky-600 font-semibold tracking-wider text-xs uppercase mt-1">SISTEM ONE PAGE REPORT SAAS DIGITAL (SOSDI V3)</p>
+            </div>
+        </div>
+
+        <div class="form-card p-6 md:p-8 space-y-6">
+            
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-slate-200 pb-2 flex items-center gap-2">
+                    <span class="w-2 h-4 bg-sky-600 rounded-sm"></span> Maklumat Program
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label>Nama Program / Aktiviti</label>
+                        <input type="text" id="progName" class="input-field" placeholder="Masukkan nama penuh program...">
+                    </div>
+                    <div>
+                        <label>Anjuran / Unit</label>
+                        <input type="text" id="anjuran" class="input-field" placeholder="Contoh: Unit Kokurikulum / Panitia Sains">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label>Tarikh Mula</label>
+                        <input type="date" id="tkhDari" class="input-field">
+                    </div>
+                    <div>
+                        <label>Tarikh Tamat</label>
+                        <input type="date" id="tkhHingga" class="input-field">
+                    </div>
+                    <div>
+                        <label>Masa</label>
+                        <input type="text" id="masa" class="input-field" placeholder="Contoh: 8:00 Pagi - 12:00 Tengah Hari">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label>Lokasi / Tempat</label>
+                        <input type="text" id="tempat" class="input-field" placeholder="Contoh: Dewan Bestari SAS">
+                    </div>
+                    <div>
+                        <label>Sasaran Peserta</label>
+                        <input type="text" id="sasaran" class="input-field" placeholder="Contoh: Semua Murid Tahap 2 / Semua Guru">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-slate-200 pb-2 flex items-center gap-2">
+                    <span class="w-2 h-4 bg-sky-600 rounded-sm"></span> Pengisian & Teras Madani
+                </h3>
+                
+                <div>
+                    <label>Objektif Utama</label>
+                    <textarea id="objektif" rows="2" class="input-field" placeholder="Nyatakan objektif program..."></textarea>
+                </div>
+
+                <div>
+                    <label class="mb-2">Teras Malaysia MADANI (Boleh pilih lebih dari satu)</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <div>
+                            <input type="checkbox" id="tm_kemampanan" class="checkbox-input hidden" value="Kemampanan">
+                            <label for="tm_kemampanan" class="checkbox-label">☑ Kemampanan</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="tm_dayacipta" class="checkbox-input hidden" value="Daya Cipta">
+                            <label for="tm_dayacipta" class="checkbox-label">☑ Daya Cipta</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="tm_hormat" class="checkbox-input hidden" value="Hormat">
+                            <label for="tm_hormat" class="checkbox-label">☑ Hormat</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="tm_keyakinan" class="checkbox-input hidden" value="Keyakinan">
+                            <label for="tm_keyakinan" class="checkbox-label">☑ Keyakinan</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" id="tm_ihsan" class="checkbox-input hidden" value="Ihsan">
+                            <label for="tm_ihsan" class="checkbox-label">☑ Ihsan</label>
+                        </div>
+			 <div>
+                            <input type="checkbox" id="tm_ilmu" class="checkbox-input hidden" value="Ilmu">
+                            <label for="tm_ilmu" class="checkbox-label">☑ Ilmu</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Ringkasan Aktiviti</label>
+                    <textarea id="aktiviti" rows="3" class="input-field" placeholder="Terangkan perjalanan ringkas aktiviti..."></textarea>
+                </div>
+            </div>
+            
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 space-y-4">
+                <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider border-b border-slate-200 pb-2 flex items-center gap-2">
+                    <span class="w-2 h-4 bg-sky-600 rounded-sm"></span> Impak & Pengesahan
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-emerald-700">Kekuatan (Pros)</label>
+                        <textarea id="kekuatan" rows="2" class="input-field !border-emerald-300 focus:!border-emerald-500 focus:!ring-emerald-100" placeholder="Apakah aspek positif program?"></textarea>
+                    </div>
+                    <div>
+                        <label class="text-rose-700">Kelemahan / Cadangan Penambahbaikan (Cons)</label>
+                        <textarea id="kelemahan" rows="2" class="input-field !border-rose-300 focus:!border-rose-500 focus:!ring-rose-100" placeholder="Apakah kelemahan atau ruang penambahbaikan?"></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                    <div>
+                        <label>Disediakan Oleh (Nama Penuh)</label>
+                        <input type="text" id="disediakan" class="input-field" placeholder="Nama pelapor...">
+                    </div>
+                    <div>
+                        <label>Jawatan / Lajnah</label>
+                        <input type="text" id="jawatan" class="input-field" placeholder="Contoh: Setiausaha Sukan">
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-sky-50/50 p-6 border-2 border-dashed border-sky-300 rounded-lg text-center">
+                <label class="cursor-pointer group block">
+                    <span class="text-sky-700 font-bold group-hover:text-sky-900 transition-colors block mb-1">UPLOAD VISUAL DATA / GAMBAR (MAKSIMUM 5)</span>
+                    <span class="text-xs text-slate-500 block">Klik di sini untuk memilih fail gambar</span>
+                    <input type="file" id="imgInput" class="hidden" accept="image/*" multiple onchange="previewImages(this)">
+                </label>
+                <div id="previewArea" class="flex flex-wrap gap-4 mt-4 justify-center"></div>
+            </div>
+
+            <button onclick="processPDF()" id="btnJana" class="w-full bg-sky-600 hover:bg-sky-700 text-white py-4 rounded-lg font-bold tracking-wider text-base transition-all transform active:scale-[0.99] shadow-md shadow-sky-200">
+                JANA ONE PAGE REPORT (PDF)
+            </button>
+        </div>
+
+        <div class="mt-8 mb-8 text-center">
+            <div class="w-full h-[1px] bg-slate-200 mb-4"></div>
+            <p class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">SOSDI V3 • SK SULTAN ABDUL AZIZ • DESIGNED BY AMFAZLA</p>
+        </div>
+    </div>
+
+    <div id="pdf-template">
+        <div class="pdf-header">
+            <img src="https://lh3.googleusercontent.com/d/1U83GYxHYon4GAmnc2Gj9CHQWwW19q514" class="pdf-logo" crossorigin="anonymous">
+            <div class="pdf-school-info">
+                <h2>SK SULTAN ABDUL AZIZ</h2>
+                <p>Jalan Kelab, 45600 Bestari Jaya, Selangor</p>
+                <p>SISTEM ONE PAGE REPORT SAAS DIGITAL (SOSDI)</p>
+            </div>
+        </div>
+        <div class="pdf-title-banner">ONE PAGE REPORT (OPR) LAPORAN PROGRAM</div>
+        
+        <div class="pdf-main-container">
+            <div class="pdf-left-col">
+                <table class="pdf-table">
+                    <tr>
+                        <th>NAMA PROGRAM</th>
+                        <td id="p_name" style="color:#0369a1; font-weight:700;"></td>
+                    </tr>
+                    <tr>
+                        <th>ANJURAN / UNIT</th>
+                        <td id="p_anjuran" style="font-weight: 500;"></td>
+                    </tr>
+                    <tr>
+                        <th>TARIKH & MASA</th>
+                        <td id="p_tkh_full"></td>
+                    </tr>
+                    <tr>
+                        <th>TEMPAT / LOKASI</th>
+                        <td id="p_tempat"></td>
+                    </tr>
+                    <tr>
+                        <th>SASARAN</th>
+                        <td id="p_sasaran"></td>
+                    </tr>
+                    <tr>
+                        <th>OBJEKTIF</th>
+                        <td id="p_objektif" style="text-align: justify;"></td>
+                    </tr>
+                    <tr>
+                        <th>TERAS MADANI</th>
+                        <td id="p_madani" style="font-weight: 600; color: #0284c7;"></td>
+                    </tr>
+                    <tr>
+                        <th>RINGKASAN AKTIVITI</th>
+                        <td id="p_aktiviti" style="text-align: justify;"></td>
+                    </tr>
+                    <tr>
+                        <th>KEKUATAN (PROS)</th>
+                        <td id="p_kekuatan" style="color:#16a34a; background: #f0fdf4; font-weight: 500;"></td>
+                    </tr>
+                    <tr>
+                        <th>KELEMAHAN (CONS)</th>
+                        <td id="p_kelemahan" style="color:#dc2626; background: #fff5f5; font-weight: 500;"></td>
+                    </tr>
+                </table>
+                
+                <div class="pdf-footer-sign">
+                    <div class="pdf-sign-box">
+                        <p style="font-size: 8pt; color: #64748b; margin-bottom: 35px;">Disediakan oleh:</p>
+                        <p style="line-height: 1.2;">
+                            <span id="p_penyedia" style="font-weight: 700; text-transform: uppercase; font-size: 9pt; color: #0f172a;"></span><br>
+                            <span id="p_jawatan" style="font-size: 8.5pt; color: #475569;"></span>
+                        </p>
+                    </div>
+                    <div class="pdf-sign-box" style="text-align: right;">
+                        <p style="font-size: 8pt; color: #64748b; margin-bottom: 35px;">Disahkan oleh:</p>
+                        <p style="line-height: 1.2;">
+                            <span style="font-weight: 700; text-transform: uppercase; font-size: 9pt; color: #0f172a;">...................................................</span><br>
+                            <span style="font-size: 8.5pt; color: #475569;">Guru Besar / Pentadbir</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pdf-right-col" id="p_photoGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        let uploadedImages = [];
+
+        // Fungsi Tukar Format Tarikh (YYYY-MM-DD -> DD/MM/YYYY)
+        function formatTarikh(strTarikh) {
+            if (!strTarikh) return "";
+            const tarikhObj = strTarikh.split("-");
+            return `${tarikhObj[2]}/${tarikhObj[1]}/${tarikhObj[0]}`;
+        }
+
+        // Preview Gambar Semasa Upload
+        function previewImages(input) {
+            const preview = document.getElementById('previewArea');
+            preview.innerHTML = '';
+            uploadedImages = [];
+            const files = Array.from(input.files).slice(0, 5); // Limit 5 gambar
+            
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadedImages.push(e.target.result);
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = "w-16 h-16 object-cover border-2 border-sky-400 rounded-md shadow-sm";
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Proses Pembuatan PDF Premium KPM
+        async function processPDF() {
+            const btn = document.getElementById('btnJana');
+            btn.innerText = "MENJANA DOKUMEN PDF...";
+            btn.disabled = true;
+
+            // Pengurusan Tarikh dan Masa
+            const dariRaw = document.getElementById('tkhDari').value;
+            const hinggaRaw = document.getElementById('tkhHingga').value;
+            const masa = document.getElementById('masa').value;
+            
+            const dariFormatted = formatTarikh(dariRaw);
+            const hinggaFormatted = formatTarikh(hinggaRaw);
+            
+            let gabungTarikh = dariFormatted;
+            if (hinggaFormatted && hinggaFormatted !== dariFormatted) {
+                gabungTarikh += ` hingga ${hinggaFormatted}`;
+            }
+            if (masa) {
+                gabungTarikh += ` [${masa}]`;
+            }
+
+            // Pengurusan Teras MADANI (Mengumpul input checkbox terpilih)
+            const terasMadaniList = [];
+            if(document.getElementById('tm_kemampanan').checked) terasMadaniList.push("Kemampanan");
+            if(document.getElementById('tm_dayacipta').checked) terasMadaniList.push("Daya Cipta");
+            if(document.getElementById('tm_hormat').checked) terasMadaniList.push("Hormat");
+            if(document.getElementById('tm_keyakinan').checked) terasMadaniList.push("Keyakinan");
+	    if(document.getElementById('tm_ilmu').checked) terasMadaniList.push("Ilmu")	
+            if(document.getElementById('tm_ihsan').checked) terasMadaniList.push("Ihsan");
+            
+            const txtMadani = terasMadaniList.length > 0 ? terasMadaniList.join(' • ') : "Tidak Berkenaan";
+
+            // Pemetaan Data Borang ke Templat PDF
+            document.getElementById('p_name').innerText = document.getElementById('progName').value.toUpperCase();
+            document.getElementById('p_anjuran').innerText = document.getElementById('anjuran').value;
+            document.getElementById('p_tkh_full').innerText = gabungTarikh;
+            document.getElementById('p_tempat').innerText = document.getElementById('tempat').value;
+            document.getElementById('p_sasaran').innerText = document.getElementById('sasaran').value;
+            document.getElementById('p_objektif').innerText = document.getElementById('objektif').value;
+            document.getElementById('p_madani').innerText = txtMadani;
+            document.getElementById('p_aktiviti').innerText = document.getElementById('aktiviti').value;
+            document.getElementById('p_kekuatan').innerText = document.getElementById('kekuatan').value;
+            document.getElementById('p_kelemahan').innerText = document.getElementById('kelemahan').value;
+            document.getElementById('p_penyedia').innerText = document.getElementById('disediakan').value;
+            document.getElementById('p_jawatan').innerText = document.getElementById('jawatan').value;
+
+            // Membina Grid Visual Gambar di Sidebar Kanan
+            const grid = document.getElementById('p_photoGrid');
+            grid.innerHTML = '';
+            uploadedImages.forEach(src => {
+                const frame = document.createElement('div');
+                frame.className = 'pdf-photo-frame';
+                const img = document.createElement('img');
+                img.src = src;
+                img.className = 'pdf-photo-item';
+                frame.appendChild(img);
+                grid.appendChild(frame);
+            });
+
+            const element = document.getElementById('pdf-template');
+            const { jsPDF } = window.jspdf;
+
+            try {
+                // Menukar Elemen HTML Templat kepada Canvas beresolusi tinggi (scale: 2)
+                const canvas = await html2canvas(element, { scale: 2, useCORS: true });
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
+                
+                const namaFail = document.getElementById('progName').value ? document.getElementById('progName').value.replace(/\s+/g, '_') : 'Laporan';
+                pdf.save(`OPR_SAAS_${namaFail}.pdf`);
+            } catch (err) {
+                alert("Ralat sistem semasa menjana dokumen PDF. Sila cuba lagi.");
+                console.error(err);
+            } finally {
+                btn.innerText = "JANA ONE PAGE REPORT (PDF)";
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
